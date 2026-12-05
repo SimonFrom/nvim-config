@@ -24,6 +24,11 @@ vim.diagnostic.handlers.virtual_lines_above = {
     end
     local ns = get_ns(namespace)
     vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)
+    -- only real files: never draw into neo-tree, dashboards, prompts etc.
+    -- (an LSP can end up "diagnosing" such a buffer's text as code)
+    if vim.bo[bufnr].buftype ~= "" then
+      return
+    end
 
     -- group diagnostics per line, keeping severity order (severity_sort)
     local by_line = {}

@@ -37,6 +37,21 @@ return {
         severity_sort = true,
         float = { border = "rounded", source = true },
       })
+
+      -- Never let a language server work on a non-file buffer (neo-tree,
+      -- dashboard, prompts): it would parse the UI text as code and report
+      -- nonsense errors in it.
+      vim.api.nvim_create_autocmd("LspAttach", {
+        callback = function(args)
+          if vim.bo[args.buf].buftype ~= "" then
+            vim.schedule(function()
+              if vim.api.nvim_buf_is_valid(args.buf) then
+                pcall(vim.lsp.buf_detach_client, args.buf, args.data.client_id)
+              end
+            end)
+          end
+        end,
+      })
     end,
     dependencies = {
       "mason-org/mason.nvim",
