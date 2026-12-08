@@ -54,6 +54,7 @@ Language servers and formatters are installed with `:Mason`. For C#, run `:Mason
 | [copilot.lua](https://github.com/zbirenbaum/copilot.lua) | GitHub Copilot inline suggestions |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | Formatting (and format on save) |
 | [mini.pairs](https://github.com/nvim-mini/mini.pairs) | Auto-close brackets and quotes |
+| [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) | Renders markdown inside the buffer (headings, tables, code blocks) |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git changes in the sign column, hunk actions |
 | [neogit](https://github.com/NeogitOrg/neogit) | Git interface (status, commit, push) |
 | [diffview.nvim](https://github.com/sindrets/diffview.nvim) | Side-by-side diffs and file history |
@@ -222,6 +223,15 @@ Language servers and formatters are installed with `:Mason`. For C#, run `:Mason
 | `<leader>gc` | n | Git commit |
 | `<leader>gd` | n | Open diff view |
 | `<leader>gh` | n | File history |
+
+</details>
+
+<details>
+<summary><b>📝 render-markdown</b></summary>
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>mr` | n (markdown) | Toggle markdown rendering |
 
 </details>
 
