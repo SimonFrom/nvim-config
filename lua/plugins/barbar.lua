@@ -1,6 +1,6 @@
 return {
   "romgrk/barbar.nvim",
-  version = "^1.0.0",
+  version = false, -- track master: the v1.9.1 release breaks on Neovim 0.13 (BufModifiedSet)
   lazy = false,
   dependencies = {
     "lewis6991/gitsigns.nvim",
