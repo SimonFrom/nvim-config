@@ -3,6 +3,7 @@
 --   Python     -> ruff (linter) + basedpyright (type checking)
 --   TypeScript -> ts_ls (type errors) + eslint (only active if project has an eslint config)
 --   C#/Razor   -> roslyn via roslyn.nvim (needs dotnet; handles .cs, .razor, .cshtml)
+--   Rust       -> rust-analyzer via rustaceanvim (see plugins/rust.lua)
 return {
   {
     "mason-org/mason.nvim",
@@ -60,8 +61,9 @@ return {
     },
     opts = {
       ensure_installed = { "lua_ls", "ruff", "basedpyright", "ts_ls", "eslint" },
-      -- calls vim.lsp.enable() for installed servers; omnisharp would clash with roslyn
-      automatic_enable = { exclude = { "omnisharp" } },
+      -- calls vim.lsp.enable() for installed servers; omnisharp would clash with roslyn,
+      -- rust_analyzer with rustaceanvim
+      automatic_enable = { exclude = { "omnisharp", "rust_analyzer" } },
     },
     config = function(_, opts)
       -- Advertise blink.cmp completion capabilities to every server

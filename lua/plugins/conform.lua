@@ -3,6 +3,7 @@
 --   Python     -> ruff (organize imports + format)
 --   TypeScript -> prettierd (daemon, fast), falls back to prettier
 --   C#         -> csharpier
+--   Rust       -> rustfmt (from rustup, not Mason)
 return {
   {
     "stevearc/conform.nvim",
@@ -27,6 +28,7 @@ return {
         typescript = { "prettierd", "prettier", stop_after_first = true },
         typescriptreact = { "prettierd", "prettier", stop_after_first = true },
         cs = { "csharpier" },
+        rust = { "rustfmt" },
       },
       formatters = {
         -- match your 2-space indent (stylua defaults to tabs)

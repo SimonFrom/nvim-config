@@ -2,7 +2,7 @@
 
 # ✨ nvim config
 
-My personal Neovim setup: Kanagawa colors, LSP for Lua · Python · TypeScript · C#,
+My personal Neovim setup: Kanagawa colors, LSP for Lua · Python · TypeScript · C# · Rust,
 Copilot, and a file tree you can actually search.
 
 ![Neovim](https://img.shields.io/badge/Neovim-0.12+-57A143?style=flat-square&logo=neovim&logoColor=white)
@@ -26,6 +26,8 @@ nvim   # lazy.nvim installs every plugin on first launch
 **Needs:** Neovim 0.12+, `git`, `make` (for telescope-fzf-native), a [Nerd Font](https://www.nerdfonts.com/)
 (I use JetBrainsMono Nerd Font), Node.js (Copilot, TypeScript) and `dotnet` for C#.
 Language servers and formatters are installed with `:Mason`. For C#, run `:MasonInstall roslyn` once.
+For Rust, install `rustup` and run `rustup component add rust-analyzer rust-src clippy rustfmt`
+(rust-analyzer and rustfmt come from rustup, not Mason).
 
 ---
 
@@ -58,6 +60,8 @@ Language servers and formatters are installed with `:Mason`. For C#, run `:Mason
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git changes in the sign column, hunk actions |
 | [neogit](https://github.com/NeogitOrg/neogit) | Git interface (status, commit, push) |
 | [diffview.nvim](https://github.com/sindrets/diffview.nvim) | Side-by-side diffs and file history |
+| [rustaceanvim](https://github.com/mrcjkb/rustaceanvim) | Rust LSP (rust-analyzer), run / test / explain errors |
+| [crates.nvim](https://github.com/saecki/crates.nvim) | Crate versions and completion in `Cargo.toml` |
 | [love2d.nvim](https://github.com/S1M0N38/love2d.nvim) | Run LÖVE games from Neovim |
 | [which-key.nvim](https://github.com/folke/which-key.nvim) | Popup that shows available keys |
 | [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons |
@@ -232,6 +236,24 @@ Language servers and formatters are installed with `:Mason`. For C#, run `:Mason
 | Key | Mode | Action |
 | --- | --- | --- |
 | `<leader>mr` | n (markdown) | Toggle markdown rendering |
+
+</details>
+
+<details>
+<summary><b>🦀 Rust (rustaceanvim)</b></summary>
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<leader>rr` | n (rust) | Run: pick a binary / example to run |
+| `<leader>rl` | n (rust) | Rerun the last run |
+| `<leader>rt` | n (rust) | Test: pick a test to run |
+| `<leader>re` | n (rust) | Explain the error under the cursor (`rustc --explain`) |
+| `<leader>rd` | n (rust) | Show the full compiler message for the diagnostic |
+| `<leader>rm` | n (rust) | Expand macro |
+| `<leader>rc` | n (rust) | Open `Cargo.toml` |
+| `<leader>rh` | n (rust) | Toggle inlay hints (inferred types) |
+| `K` | n (rust) | Hover docs, with actions |
+| *(on save)* | — | `rustfmt` formats, `clippy` checks |
 
 </details>
 
