@@ -10,6 +10,15 @@ return {
     init = function()
       vim.g.rustaceanvim = {
         server = {
+          -- Arch's rustup package has no rust-analyzer proxy in /usr/bin, so
+          -- ask rustup where the toolchain's binary is (respects rust-toolchain files)
+          cmd = function()
+            local path = vim.trim(vim.fn.system({ "rustup", "which", "rust-analyzer" }))
+            if vim.v.shell_error == 0 and path ~= "" then
+              return { path }
+            end
+            return { "rust-analyzer" }
+          end,
           on_attach = function(_, bufnr)
             local function map(lhs, rhs, desc)
               vim.keymap.set("n", lhs, rhs, { buffer = bufnr, desc = desc })
