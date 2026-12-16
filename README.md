@@ -94,7 +94,7 @@ For Rust, install `rustup` and run `rustup component add rust-analyzer rust-src 
 | `<leader>ld` | n | Copy (duplicate) line down |
 | `<C-Del>` | i | Delete word forward |
 | `<A-Down>` / `<A-Up>` | n / v | Move line or selection down / up |
-| `<A-Left>` / `<A-Right>` | n / i / t | Focus the split window to the left / right |
+| `<A-Left>` / `<A-Right>` | n / i / t | Focus the window to the left / right (incl. the file tree) |
 | `<C-d>` / `<C-Down>` | n | Scroll down half a page and center |
 | `<C-u>` / `<C-Up>` | n | Scroll up half a page and center |
 
@@ -168,6 +168,7 @@ For Rust, install `rustup` and run `rustup component add rust-analyzer rust-src 
 
 | Key | Mode | Action |
 | --- | --- | --- |
+| `<A-->` / `<A-+>` | n / i / t | Previous / next buffer |
 | `<A-S-Left>` / `<A-S-Right>` | n / i / t | Previous / next buffer |
 | `<A-<>` / `<A->>` | n | Move buffer left / right |
 | `<A-1>` … `<A-9>` | n | Go to buffer 1–9 |
