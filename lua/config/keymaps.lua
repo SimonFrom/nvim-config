@@ -28,6 +28,10 @@ map("n", "<C-Up>", "<C-u>zz", { desc = "Scroll up and center" })
 map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
 map("n", "<C-Down>", "<C-d>zz", { desc = "Scroll down and center" })
 
+-- move focus between split windows (also from insert mode and terminals)
+map({ "n", "i", "t" }, "<A-Left>", "<Cmd>wincmd h<CR>", { desc = "Focus window left" })
+map({ "n", "i", "t" }, "<A-Right>", "<Cmd>wincmd l<CR>", { desc = "Focus window right" })
+
 -- search: while matches are highlighted (after / or ?), arrows jump between
 -- matches and Enter stops there and clears the highlight. Otherwise normal.
 local function searching()

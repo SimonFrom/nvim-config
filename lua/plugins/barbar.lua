@@ -71,8 +71,9 @@ return {
       vim.keymap.set("n", lhs, rhs, { silent = true, desc = desc })
     end
 
-    map("<A-,>", "<Cmd>BufferPrevious<CR>", "Previous buffer")
-    map("<A-.>", "<Cmd>BufferNext<CR>", "Next buffer")
+    -- switch tabs with Alt+Shift+Left/Right (also from insert mode and terminals)
+    vim.keymap.set({ "n", "i", "t" }, "<A-S-Left>", "<Cmd>BufferPrevious<CR>", { silent = true, desc = "Previous buffer" })
+    vim.keymap.set({ "n", "i", "t" }, "<A-S-Right>", "<Cmd>BufferNext<CR>", { silent = true, desc = "Next buffer" })
     map("<A-<>", "<Cmd>BufferMovePrevious<CR>", "Move buffer left")
     map("<A->>", "<Cmd>BufferMoveNext<CR>", "Move buffer right")
     for i = 1, 9 do
