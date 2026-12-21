@@ -5,6 +5,13 @@ map("n", "<leader>w", ":write<CR>", { desc = "Save file" })
 map("n", "<leader>å", ":update<CR> :source<CR>", { desc = "Update config" })
 map("n", "<leader>q", ":quit<CR>", { desc = "Quit" })
 
+-- ½ toggles between normal and insert mode. `^ puts the cursor back where
+-- typing stopped, so toggling repeatedly doesn't creep left.
+-- (To type a literal ½ in insert mode: <C-v>½)
+map("n", "½", "i", { desc = "Insert mode" })
+map("i", "½", "<Esc>`^", { desc = "Normal mode" })
+map("x", "½", "<Esc>", { desc = "Normal mode" })
+
 -- commenting (uses Neovim's built-in gc)
 map("n", "<leader>kc", "gcc", { remap = true, desc = "Comment line" })
 map("x", "<leader>kc", "gc", { remap = true, desc = "Comment selection" })
